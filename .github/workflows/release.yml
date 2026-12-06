@@ -15,9 +15,10 @@ jobs:
 
       - name: zip plugin
         run: |
-          mkdir clear-drawings
-          cp -r config.json index.html pluginCode.js resources clear-drawings/
-          zip -r clear-drawings.zip clear-drawings
+          folder="clear-drawings-$GITHUB_REF_NAME"
+          mkdir "$folder"
+          cp -r config.json index.html pluginCode.js resources "$folder/"
+          zip -r clear-drawings.zip "$folder"
 
       - name: attach zip to release
         env:
